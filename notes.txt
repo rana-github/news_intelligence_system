@@ -1,0 +1,72 @@
+news_intelligence_system/
+│
+├── app/
+│   ├── main.py                     # FastMCP entry (workflow + tool registration)
+│   ├── settings.py                 # env config (pydantic settings)
+│   ├── logging.py                  # structured logging setup
+│
+│   ├── schemas/                    # contracts (ALL inter-layer I/O)
+│   │   ├── models.py
+│   │   └── enums.py
+│
+│   ├── core/
+│   │   ├── llm.py                  # provider-agnostic LLM factory
+│   │   ├── guardrails.py           # semantic validation rules
+│   │   ├── retry.py                # retry/backoff utilities
+│   │   └── constants.py
+│
+│   ├── chains/                     # LCEL pipelines (pure logic)
+│   │   ├── signal_chain.py
+│   │   ├── prediction_chain.py
+│   │   └── full_pipeline.py        # optional composed LCEL pipeline
+│
+│   ├── tools/                      # FastMCP tools (layer entry points)
+│   │   ├── ingest_tool.py
+│   │   ├── normalize_tool.py
+│   │   ├── signal_tool.py
+│   │   ├── context_tool.py
+│   │   ├── predict_tool.py
+│   │   └── decision_tool.py
+│
+│   ├── services/                   # business logic (non-LLM)
+│   │   ├── normalization_service.py
+│   │   ├── context_service.py
+│   │   ├── decision_service.py
+│   │   └── evaluation_service.py
+│
+│   ├── memory/                     # stateful systems
+│   │   ├── vector_store.py         # Chroma / Pinecone
+│   │   ├── short_term.py           # Redis abstraction
+│   │   └── memory_manager.py
+│
+│   ├── ingestion/                  # connectors (real production)
+│   │   ├── news_api_client.py
+│   │   ├── social_client.py
+│   │   └── kafka_producer.py
+│
+│   ├── streaming/                  # Kafka consumers (optional now)
+│   │   ├── consumer.py
+│   │   └── topics.py
+│
+│   └── api/                        # external API (optional)
+│       └── routes.py
+│
+├── data/
+│   └── chroma/                     # vector DB persistence
+│
+├── tests/
+│   ├── test_signal.py
+│   ├── test_prediction.py
+│   └── test_pipeline.py
+│
+├── scripts/
+│   ├── seed_memory.py              # preload historical events
+│   └── backtest.py
+│
+├── docker/
+│   └── Dockerfile
+│
+├── docker-compose.yml              # Redis + app + optional Kafka
+├── requirements.txt
+└── README.md
+

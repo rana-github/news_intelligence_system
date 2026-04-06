@@ -1,0 +1,68 @@
+# =========================
+# Core Framework
+# =========================
+fastapi
+uvicorn
+
+# =========================
+# FastMCP (orchestration)
+# =========================
+fastmcp
+
+# =========================
+# LangChain + LCEL
+# =========================
+langchain
+langchain-core
+langchain-openai
+langchain-google-genai
+
+# =========================
+# Vector DB (Memory)
+# =========================
+langchain-chroma
+chromadb
+
+# =========================
+# Embeddings
+# =========================
+tiktoken
+
+# =========================
+# Data Validation (Schemas)
+# =========================
+pydantic
+
+# =========================
+# Async + HTTP
+# =========================
+httpx
+aiohttp
+
+# =========================
+# Caching / Short-term Memory
+# =========================
+redis
+
+# =========================
+# ML / Data (for prediction layer)
+# =========================
+scikit-learn
+numpy
+pandas
+
+# =========================
+# Logging & Observability
+# =========================
+loguru
+
+# =========================
+# Environment Management
+# =========================
+python-dotenv
+
+# =========================
+# Testing
+# =========================
+pytest
+pytest-asyncio
