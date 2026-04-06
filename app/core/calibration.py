@@ -46,34 +46,45 @@ def calibrate_prediction(prediction, analogs):
         logger.debug(
             f"aligned_weight={aligned_weight:.2f}, "
             f"total_weight={total_weight:.2f}, "
-            f"agreement_ratio={ratio:.2f}"
+            f"agreement_ratio={ratio:.2f}, "
+            f"analog_count={len(analogs)}"
         )
 
         # =========================
-        # CONFIDENCE ADJUSTMENT (CAPPED)
+        # CONFIDENCE ADJUSTMENT
         # =========================
         original_conf = prediction.confidence
 
-        if ratio > 0.75:
-            # strong agreement → boost
-            prediction.confidence = min(
-                MAX_CONFIDENCE,
-                prediction.confidence + 0.1
-            )
+        # 🔥 NEW: low sample size handling
+        if len(analogs) < 2:
+            logger.info("low analog count → applying reduced confidence boost")
 
-        elif ratio < 0.4:
-            # disagreement → penalize
-            prediction.confidence = max(
-                0.0,
-                prediction.confidence - 0.2
-            )
-
-        else:
-            # moderate agreement → slight boost
             prediction.confidence = min(
                 MAX_CONFIDENCE,
                 prediction.confidence + 0.05
             )
+
+        else:
+            # =========================
+            # NORMAL LOGIC
+            # =========================
+            if ratio > 0.75:
+                prediction.confidence = min(
+                    MAX_CONFIDENCE,
+                    prediction.confidence + 0.1
+                )
+
+            elif ratio < 0.4:
+                prediction.confidence = max(
+                    0.0,
+                    prediction.confidence - 0.2
+                )
+
+            else:
+                prediction.confidence = min(
+                    MAX_CONFIDENCE,
+                    prediction.confidence + 0.05
+                )
 
         logger.info(
             f"confidence adjusted: {original_conf:.2f} → {prediction.confidence:.2f}"
